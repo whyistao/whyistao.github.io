@@ -40,7 +40,7 @@ const appIconPlugin = {
 
 export default defineUserConfig({
   lang: 'zh-CN',
-  title: 'Hello',
+  title: 'TaoDev',
   description: 'whyistao 的个人站点',
 
   bundler: viteBundler({
