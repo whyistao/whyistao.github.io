@@ -57,7 +57,7 @@ These Terms of Use (the “Terms”) are an agreement between you and whyistao (
 
 1. The App can display images stored locally and images hosted online.
 2. When a note contains an image at an `http(s)` URL, the editor may request that image directly from its host so it can be displayed. This can happen even if the “Download remote images” setting is off.
-3. If you enable “Download remote images” in Settings, the App downloads images referenced in notes you paste or edit and stores a copy in its local images folder. If a download fails, the App keeps the remote URL.
+3. If you enable “Download remote images” in Settings, the App downloads images referenced in notes you open, paste, or edit and stores a copy in its local images folder. If a download fails, the App keeps the remote URL.
 4. Requests to image hosts may include your IP address, user agent, and the requested URL. The image host’s terms and privacy policy apply.
 5. External links open in your default browser. We do not control third-party websites.
 

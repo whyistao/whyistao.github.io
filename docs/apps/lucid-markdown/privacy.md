@@ -42,7 +42,7 @@ We do not collect personal information through the App. In particular:
 
 - no account, name, email address, phone number, or password;
 - no analytics, usage telemetry, crash reports, advertising identifiers, or cross-app tracking;
-- no location, contacts, calendar, photos, camera, microphone, or health data;
+- no location, contacts, calendar, photo library, camera, microphone, or health data; the App can access image files you explicitly choose;
 - no server-side copy of your notes, images, or AI conversations.
 
 If you contact us through a GitHub issue, email, or an App Store review, we receive the information you choose to provide. We use it only to respond to you and improve the App. GitHub, your email provider, and Apple handle that information under their own policies.
@@ -73,7 +73,7 @@ The App accepts both `http` and `https` endpoints. An `http` endpoint is not enc
 The App can display images stored locally and images hosted online.
 
 - When a note contains an image at an `http(s)` URL, the editor may load it directly from the image host so it can be displayed. This can happen even if “Download remote images” is off.
-- If you turn on “Download remote images” in Settings, the App downloads images referenced in notes you paste or edit and saves a copy in its local images folder. If a download fails, the App keeps the remote URL.
+- If you turn on “Download remote images” in Settings, the App downloads images referenced in notes you open, paste, or edit and saves a copy in its local images folder. If a download fails, the App keeps the remote URL.
 - Requests to image hosts may include your IP address, user agent, and the requested URL. The image host’s terms and privacy policy apply.
 - Clicking an external link opens it in your default browser. The destination site’s policies apply.
 
@@ -119,7 +119,7 @@ We do not receive a copy of the data sent in cases 1–3.
 
 ## 10. Security
 
-The App runs in the macOS App Sandbox and can access only the files you select through system dialogs. API keys are stored in the Keychain. Local data is protected by macOS file permissions and by any disk encryption you enable, such as FileVault.
+The App runs in the macOS App Sandbox. It can access its own container and the files you select through system dialogs. API keys are stored in the Keychain. Local data is protected by macOS file permissions and by any disk encryption you enable, such as FileVault.
 
 No method of storage or transmission is completely secure. You are responsible for protecting your Mac and Apple Account, using HTTPS endpoints for AI services, and keeping backups of important notes.
 
