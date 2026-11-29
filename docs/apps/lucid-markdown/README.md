@@ -2,10 +2,11 @@
 home: true
 title: '{{LUCID_APP_NAME}}'
 lang: en-US
-description: '{{LUCID_APP_NAME}} — a clean, focused Markdown notes app. No sign-up required; your notes stay on your device and can sync across your Apple devices through iCloud.'
+lastUpdated: false
+description: '{{LUCID_APP_NAME}} — a local-first Markdown notes app for macOS. No account and no developer server. Optional AI with your own model provider, plus a one-time Premium upgrade.'
 pageClass: lucid-markdown-home
 heroText: '{{LUCID_APP_NAME}}'
-tagline: A clean, focused Markdown notes app. No account required — your notes stay on your device and can sync across your Apple devices through iCloud.
+tagline: A local-first Markdown notes app for macOS. Your notes stay in a local database, with no account and no developer server. Optional AI works with the model you choose.
 heroImage: /apps/lucid-markdown/icon.png
 actions:
   - text: Terms of Use
