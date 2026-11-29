@@ -1,7 +1,7 @@
 ---
 home: true
 title: 首页
-heroText: Hello
+heroText: TaoDev
 tagline: 记录、思考与分享
 actions:
   - text: '{{APP_NAME}}'
