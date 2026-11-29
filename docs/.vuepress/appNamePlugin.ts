@@ -1,10 +1,15 @@
 import { readFileSync } from 'node:fs'
 import type { Plugin } from 'vuepress/core'
 
-import { APP_NAME, APP_NAME_PLACEHOLDER } from './app'
+import { APP_NAME_REPLACEMENTS } from './app'
 
-const replaceAppName = (content: string): string =>
-  content.replaceAll(APP_NAME_PLACEHOLDER, APP_NAME)
+const APP_NAME_PLACEHOLDERS = Object.keys(APP_NAME_REPLACEMENTS)
+
+const replaceAppNames = (content: string): string =>
+  Object.entries(APP_NAME_REPLACEMENTS).reduce(
+    (result, [placeholder, appName]) => result.replaceAll(placeholder, appName),
+    content,
+  )
 
 /**
  * 在 VuePress 解析 Markdown 之前替换应用名称占位符。
@@ -15,14 +20,14 @@ export const appNamePlugin = (): Plugin => ({
 
   extendsPageOptions(pageOptions) {
     if (typeof pageOptions.content === 'string') {
-      pageOptions.content = replaceAppName(pageOptions.content)
+      pageOptions.content = replaceAppNames(pageOptions.content)
       return
     }
 
     if (pageOptions.filePath) {
       const content = readFileSync(pageOptions.filePath, 'utf8')
-      if (content.includes(APP_NAME_PLACEHOLDER)) {
-        pageOptions.content = replaceAppName(content)
+      if (APP_NAME_PLACEHOLDERS.some((placeholder) => content.includes(placeholder))) {
+        pageOptions.content = replaceAppNames(content)
       }
     }
   },

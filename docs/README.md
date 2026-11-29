@@ -7,6 +7,9 @@ actions:
   - text: '{{APP_NAME}}'
     link: /apps/word/index.html
     type: secondary
+  - text: '{{LUCID_APP_NAME}}'
+    link: /apps/lucid-markdown/index.html
+    type: secondary
   - text: GitHub
     link: https://github.com/whyistao
     type: secondary

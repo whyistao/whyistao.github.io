@@ -4,27 +4,37 @@ import { viteBundler } from '@vuepress/bundler-vite'
 import { defaultTheme } from '@vuepress/theme-default'
 import { defineUserConfig } from 'vuepress'
 
-import { APP_NAME } from './app'
+import { APP_NAME, LUCID_APP_NAME } from './app'
 import { appNamePlugin } from './appNamePlugin'
 
-const wordAppIconPath = fileURLToPath(
-  new URL('../apps/word/icon.png', import.meta.url),
-)
+/**
+ * 各应用图标：源文件与页面放在同一目录（docs/apps/<slug>），
+ * 构建后可通过 /apps/<slug>/icon.png 访问。
+ */
+const appIcons = [
+  { source: '../apps/word/icon.png', fileName: 'apps/word/icon.png' },
+  {
+    source: '../apps/lucid-markdown/icon.png',
+    fileName: 'apps/lucid-markdown/icon.png',
+  },
+]
 
 /**
  * 将应用图标复制到构建产物中。
- * 图标源文件与页面放在同一目录（docs/apps/word），
- * 构建后可通过 /apps/word/icon.png 访问。
  */
-const wordAppIconPlugin = {
-  name: 'word-app-icon',
+const appIconPlugin = {
+  name: 'app-icon',
   apply: 'build' as const,
   generateBundle() {
-    this.emitFile({
-      type: 'asset' as const,
-      fileName: 'apps/word/icon.png',
-      source: readFileSync(wordAppIconPath),
-    })
+    for (const icon of appIcons) {
+      this.emitFile({
+        type: 'asset' as const,
+        fileName: icon.fileName,
+        source: readFileSync(
+          fileURLToPath(new URL(icon.source, import.meta.url)),
+        ),
+      })
+    }
   },
 }
 
@@ -35,7 +45,7 @@ export default defineUserConfig({
 
   bundler: viteBundler({
     viteOptions: {
-      plugins: [wordAppIconPlugin],
+      plugins: [appIconPlugin],
     },
   }),
 
@@ -46,6 +56,7 @@ export default defineUserConfig({
     navbar: [
       { text: '首页', link: '/' },
       { text: APP_NAME, link: '/apps/word/' },
+      { text: LUCID_APP_NAME, link: '/apps/lucid-markdown/' },
     ],
 
     // 侧边栏

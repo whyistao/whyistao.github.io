@@ -4,9 +4,19 @@ whyistao 的个人站点，使用 [VuePress 2](https://vuepress.vuejs.org/zh/) �
 
 ## 修改应用名称
 
-应用名称统一维护在 `docs/.vuepress/app.ts` 的 `APP_NAME` 中。修改后，首页标题、hero、导航栏、用户协议和隐私政策等所有引用位置都会自动更新。
+应用名称统一维护在 `docs/.vuepress/app.ts` 中：
 
-Markdown 页面中统一使用 `{{APP_NAME}}` 占位符，构建时会自动替换为 `APP_NAME` 的值。
+- `APP_NAME`：单词挑战屋
+- `LUCID_APP_NAME`：Lucid Markdown
+
+修改后，首页标题、hero、导航栏、用户协议和隐私政策等所有引用位置都会自动更新。
+
+Markdown 页面中使用对应占位符，构建时会自动替换为应用名称：
+
+- `{{APP_NAME}}` → `APP_NAME`
+- `{{LUCID_APP_NAME}}` → `LUCID_APP_NAME`
+
+新增应用时，在 `docs/.vuepress/app.ts` 中添加名称常量，并在 `APP_NAME_REPLACEMENTS` 中补充占位符映射即可。
 
 ## 本地开发
 
@@ -42,6 +52,7 @@ npm run docs:build
 │  │  └─ config.ts        # VuePress 配置
 │  ├─ README.md           # 首页
 │  ├─ apps/word           # 单词挑战屋相关页面
+│  ├─ apps/lucid-markdown # Lucid Markdown 相关页面
 │  └─ guide               # 指南
 ├─ .github/workflows
 │  └─ deploy.yml          # GitHub Pages 部署工作流
