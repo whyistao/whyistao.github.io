@@ -14,11 +14,17 @@ const props = withDefaults(
     title?: string
     heading?: string
     description?: string
+    height?: number
+    fallbackText?: string
+    fallbackLinkText?: string
   }>(),
   {
     title: 'Feedback',
     heading: 'Share feedback',
     description: '',
+    height: 416,
+    fallbackText: 'Form not loading?',
+    fallbackLinkText: 'Open it in a new tab',
   },
 )
 
@@ -83,16 +89,16 @@ onMounted(() => {
       :title="title"
       loading="lazy"
       width="100%"
-      height="416"
+      :height="height"
       frameborder="0"
       marginheight="0"
       marginwidth="0"
     />
     <p class="tally-feedback__fallback">
-      Form not loading?
+      {{ fallbackText }}
       <a :href="src" target="_blank" rel="noopener noreferrer">
-        Open it in a new tab
-      </a>.
+        {{ fallbackLinkText }}
+      </a>
     </p>
   </section>
 </template>

@@ -15,3 +15,14 @@ actions:
     type: secondary
 footer: Copyright © 2026 whyistao
 ---
+
+<TallyFeedback
+  form-id="5X1Kl6"
+  height="379"
+  title="留言反馈(单词挑战屋)"
+  heading="留言反馈"
+  description="遇到问题或有建议？欢迎在下面告诉我们。"
+  fallback-text="表单没有加载出来？"
+  fallback-link-text="在新标签页打开"
+/>
+
