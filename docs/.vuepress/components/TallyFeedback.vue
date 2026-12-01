@@ -14,7 +14,7 @@ const props = withDefaults(
     title?: string
     heading?: string
     description?: string
-    height?: number
+    height?: number | string
     fallbackText?: string
     fallbackLinkText?: string
   }>(),
