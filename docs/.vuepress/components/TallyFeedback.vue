@@ -127,8 +127,8 @@ onMounted(() => {
 .tally-feedback__frame {
   display: block;
   border-radius: 8px;
-  /* 表单本身是深色文字 + 透明底。站点切到暗色时给白色底、强制浅色
-     UA 控件，否则标题和输入框会变成深色叠在深色页面上。 */
+  /* 表单是深色文字 + 透明底：固定白色底和浅色 UA 控件，
+     避免系统深色外观或主题切换时出现深字叠深底。 */
   background: #fff;
   color-scheme: light;
 }

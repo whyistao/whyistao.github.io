@@ -78,6 +78,10 @@ export default defineUserConfig({
     contributors: false,
     editLink: false,
 
+    // 固定浅色主题：Tally 反馈表单在暗色下对比度差，直接关闭切换
+    colorMode: 'light',
+    colorModeSwitch: false,
+
     // 返回首页按钮
     backToHome: '返回首页',
   }),
