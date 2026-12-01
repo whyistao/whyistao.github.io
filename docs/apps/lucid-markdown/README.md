@@ -17,3 +17,10 @@ actions:
     type: secondary
 footer: Copyright © 2026 whyistao
 ---
+
+<TallyFeedback
+  form-id="0V6reA"
+  title="Feedback for Lucid Markdown"
+  description="Found a bug or have a suggestion? Tell us below."
+/>
+
